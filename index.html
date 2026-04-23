@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bivouac Vercors — Août 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --forest: #1a2e1a;
+    --moss: #3d5a2e;
+    --sage: #7a9e6b;
+    --stone: #c4b89a;
+    --cream: #f5f0e8;
+    --rock: #5a5048;
+    --accent: #c85a2a;
+    --white: #fefdf9;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--forest); overflow-x: hidden; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--forest);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 0 80px 0;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 20% 30%, rgba(61,90,46,0.4) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 80% 70%, rgba(26,46,26,0.8) 0%, transparent 60%),
+      linear-gradient(160deg, #0d1f0d 0%, #1a2e1a 40%, #2a4020 70%, #1a2e1a 100%);
+  }
+  .hero-texture {
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-mountains {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 45%;
+  }
+  .hero-mountains svg { width: 100%; height: 100%; }
+  .hero-content { position: relative; z-index: 2; padding: 0 60px; max-width: 900px; }
+  .hero-eyebrow {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--sage); margin-bottom: 24px; display: flex; align-items: center; gap: 12px;
+  }
+  .hero-eyebrow::before { content: ''; display: block; width: 32px; height: 1px; background: var(--sage); }
+  .hero-title {
+    font-family: 'Playfair Display', serif; font-size: clamp(60px, 10vw, 110px);
+    font-weight: 900; line-height: 0.9; color: var(--cream); margin-bottom: 8px;
+  }
+  .hero-title em { font-style: italic; color: var(--stone); }
+  .hero-subtitle {
+    font-family: 'Playfair Display', serif; font-size: clamp(18px, 3vw, 28px);
+    font-weight: 400; font-style: italic; color: var(--sage); margin-bottom: 40px; margin-top: 12px;
+  }
+  .hero-meta { display: flex; gap: 32px; flex-wrap: wrap; }
+  .hero-meta-item { display: flex; flex-direction: column; gap: 4px; }
+  .hero-meta-item .mlabel { font-size: 10px; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--sage); }
+  .hero-meta-item .mval { font-size: 15px; font-weight: 400; color: var(--cream); }
+  .hero-scroll {
+    position: absolute; bottom: 32px; right: 60px; z-index: 2;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: var(--sage); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase;
+    animation: bounce 2s ease-in-out infinite;
+  }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(6px)} }
+
+  /* NAV */
+  .nav {
+    position: sticky; top: 0; z-index: 100; background: var(--white);
+    border-bottom: 1px solid rgba(26,46,26,0.1); padding: 14px 60px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-brand { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700; color: var(--forest); }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rock); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--forest); }
+
+  /* SECTIONS */
+  .section { padding: 100px 60px; max-width: 1200px; margin: 0 auto; }
+  .section-label {
+    font-size: 10px; font-weight: 500; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 16px; display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::before { content: ''; display: block; width: 24px; height: 1px; background: var(--accent); }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(32px, 5vw, 52px); font-weight: 700; line-height: 1.1; color: var(--forest); margin-bottom: 20px; }
+  .section-title em { font-style: italic; color: var(--moss); }
+  .section-body { font-size: 16px; line-height: 1.75; color: var(--rock); max-width: 640px; }
+
+  /* CONCEPT */
+  .concept-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-top: 60px; border: 1px solid rgba(26,46,26,0.1); }
+  .concept-card { padding: 40px; background: var(--cream); position: relative; overflow: hidden; }
+  .concept-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--moss); transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease; }
+  .concept-card:hover::before { transform: scaleX(1); }
+  .concept-number { font-family: 'Playfair Display', serif; font-size: 56px; font-weight: 900; color: rgba(26,46,26,0.08); line-height: 1; margin-bottom: 16px; }
+  .concept-card h3 { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--forest); margin-bottom: 10px; }
+  .concept-card p { font-size: 14px; line-height: 1.7; color: var(--rock); }
+
+  /* PROGRAMME */
+  .programme-section { background: var(--forest); padding: 100px 0; }
+  .programme-inner { max-width: 1200px; margin: 0 auto; padding: 0 60px; }
+  .programme-title { font-family: 'Playfair Display', serif; font-size: clamp(32px, 5vw, 52px); font-weight: 700; color: var(--cream); margin-bottom: 8px; }
+  .programme-subtitle { font-size: 15px; color: var(--sage); margin-bottom: 16px; font-style: italic; font-family: 'Playfair Display', serif; }
+  .flex-notice {
+    background: rgba(122,158,107,0.1); border: 1px solid rgba(122,158,107,0.25); border-left: 3px solid var(--sage);
+    padding: 14px 20px; margin-bottom: 48px; font-size: 13px; color: rgba(245,240,232,0.8); line-height: 1.7;
+  }
+  .flex-notice strong { color: var(--cream); }
+  .days-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; }
+  .day-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); padding: 32px; transition: background 0.3s; }
+  .day-card:hover { background: rgba(255,255,255,0.07); }
+  .day-number { font-size: 11px; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sage); margin-bottom: 12px; font-family: 'Playfair Display', serif; }
+  .day-title { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--cream); margin-bottom: 16px; line-height: 1.2; }
+  .day-activities { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .day-activities li { font-size: 13px; color: rgba(245,240,232,0.7); display: flex; align-items: flex-start; gap: 8px; line-height: 1.5; }
+  .day-activities li::before { content: '→'; color: var(--sage); flex-shrink: 0; }
+  .day-tag { display: inline-block; font-size: 10px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; padding: 2px 8px; border-radius: 20px; margin-top: 14px; }
+  .tag-intense { background: rgba(200,90,42,0.2); color: #e8906a; border: 1px solid rgba(200,90,42,0.3); }
+  .tag-chill { background: rgba(122,158,107,0.2); color: var(--sage); border: 1px solid rgba(122,158,107,0.3); }
+  .tag-travel { background: rgba(196,184,154,0.15); color: var(--stone); border: 1px solid rgba(196,184,154,0.2); }
+  .day-card.bonus { background: rgba(122,158,107,0.08); border-color: rgba(122,158,107,0.2); grid-column: span 2; }
+
+  /* ACTIVITÉS */
+  .activities-section { padding: 100px 60px; max-width: 1200px; margin: 0 auto; }
+  .activities-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 60px; }
+  .activity-card { border: 1px solid rgba(26,46,26,0.12); border-radius: 2px; overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; }
+  .activity-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(26,46,26,0.12); }
+  .activity-header { padding: 28px 28px 20px; background: var(--cream); border-bottom: 1px solid rgba(26,46,26,0.08); }
+  .activity-icon { font-size: 28px; margin-bottom: 12px; display: block; }
+  .activity-name { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: var(--forest); margin-bottom: 6px; }
+  .activity-day { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sage); }
+  .activity-body { padding: 20px 28px 24px; }
+  .activity-desc { font-size: 13px; line-height: 1.65; color: var(--rock); margin-bottom: 16px; }
+  .activity-footer { display: flex; justify-content: space-between; align-items: center; }
+  .activity-price { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--forest); }
+  .activity-badge { font-size: 10px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 10px; border-radius: 20px; }
+  .badge-included { background: #EAF3DE; color: #3B6D11; }
+  .badge-optional { background: #FAEEDA; color: #854F0B; }
+  .badge-flexible { background: #FBEAF0; color: #993556; }
+  .badge-free { background: #EAF3DE; color: #3B6D11; }
+
+  /* BUDGET */
+  .budget-section { background: var(--cream); padding: 100px 60px; }
+  .budget-inner { max-width: 1200px; margin: 0 auto; }
+  .budget-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 60px; }
+  .budget-card { background: var(--white); border: 1px solid rgba(26,46,26,0.1); padding: 40px; }
+  .budget-card-title { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--forest); margin-bottom: 6px; }
+  .budget-card-sub { font-size: 13px; color: var(--sage); margin-bottom: 28px; font-style: italic; font-family: 'Playfair Display', serif; }
+  .budget-line { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 0; border-bottom: 1px solid rgba(26,46,26,0.07); font-size: 14px; }
+  .budget-line:last-of-type { border-bottom: none; }
+  .budget-line-label { color: var(--rock); }
+  .budget-line-val { font-weight: 500; color: var(--forest); }
+  .budget-total-line { display: flex; justify-content: space-between; align-items: baseline; padding: 16px 0 0; margin-top: 8px; border-top: 2px solid var(--forest); }
+  .budget-total-label { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700; color: var(--forest); }
+  .budget-total-val { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 900; color: var(--forest); }
+  .budget-note { font-size: 12px; color: var(--rock); line-height: 1.7; margin-top: 20px; padding: 14px; background: var(--cream); border-left: 3px solid var(--moss); }
+
+  /* LOGISTIQUE */
+  .logistique-section { padding: 100px 60px; max-width: 1200px; margin: 0 auto; }
+  .logistique-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 60px; }
+  .logi-card { padding: 36px; background: var(--cream); border-top: 3px solid var(--moss); }
+  .logi-icon { font-size: 28px; margin-bottom: 14px; display: block; }
+  .logi-title { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; color: var(--forest); margin-bottom: 10px; }
+  .logi-text { font-size: 13px; line-height: 1.7; color: var(--rock); }
+
+  /* ORGANISATION */
+  .organiser-section { background: var(--moss); padding: 80px 60px; }
+  .organiser-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .organiser-title { font-family: 'Playfair Display', serif; font-size: 38px; font-weight: 700; color: var(--cream); line-height: 1.15; margin-bottom: 20px; }
+  .organiser-title em { font-style: italic; color: var(--stone); }
+  .organiser-body { font-size: 15px; line-height: 1.8; color: rgba(245,240,232,0.8); margin-bottom: 32px; }
+  .organiser-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+  .organiser-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; color: rgba(245,240,232,0.9); line-height: 1.5; }
+  .organiser-list li::before { content: '✓'; color: var(--stone); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .reservations-card { background: var(--forest); border: 1px solid rgba(255,255,255,0.1); padding: 36px; }
+  .reservations-title { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--cream); margin-bottom: 6px; }
+  .reservations-sub { font-size: 13px; color: var(--sage); margin-bottom: 24px; font-style: italic; font-family: 'Playfair Display', serif; }
+  .resa-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 13px; }
+  .resa-item:last-child { border-bottom: none; }
+  .resa-dot { width: 6px; height: 6px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
+  .dot-you { background: var(--sage); }
+  .dot-them { background: var(--accent); }
+  .resa-label { color: rgba(245,240,232,0.85); line-height: 1.5; }
+  .resa-who { font-size: 10px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 2px; }
+  .who-you { color: var(--sage); }
+  .who-them { color: #e8906a; }
+  .advance-notice {
+    background: rgba(200,90,42,0.12); border: 1px solid rgba(200,90,42,0.25); border-left: 3px solid var(--accent);
+    padding: 14px 20px; margin-top: 20px; font-size: 13px; color: rgba(245,240,232,0.85); line-height: 1.7;
+  }
+  .advance-notice strong { color: #e8906a; }
+
+  /* CTA */
+  .cta-section { background: var(--forest); padding: 100px 60px; text-align: center; position: relative; overflow: hidden; }
+  .cta-section::before { content: 'VERCORS'; position: absolute; font-family: 'Playfair Display', serif; font-size: 200px; font-weight: 900; color: rgba(255,255,255,0.03); top: 50%; left: 50%; transform: translate(-50%, -50%); white-space: nowrap; pointer-events: none; }
+  .cta-inner { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; }
+  .cta-title { font-family: 'Playfair Display', serif; font-size: clamp(36px, 6vw, 64px); font-weight: 900; color: var(--cream); line-height: 1.05; margin-bottom: 16px; }
+  .cta-title em { font-style: italic; color: var(--stone); }
+  .cta-sub { font-size: 16px; color: var(--sage); margin-bottom: 48px; font-style: italic; font-family: 'Playfair Display', serif; }
+  .cta-dates { display: inline-block; background: rgba(122,158,107,0.15); border: 1px solid rgba(122,158,107,0.3); color: var(--sage); font-size: 13px; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; padding: 10px 24px; margin-bottom: 16px; }
+  .cta-note { font-size: 13px; color: rgba(245,240,232,0.5); line-height: 1.7; }
+
+  footer { background: #0d1a0d; padding: 24px 60px; display: flex; justify-content: space-between; align-items: center; }
+  footer span { font-size: 12px; color: rgba(255,255,255,0.3); }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+  .hero-content > * { animation: fadeUp 0.8s ease forwards; opacity: 0; }
+  .hero-eyebrow{animation-delay:0.2s} .hero-title{animation-delay:0.4s} .hero-subtitle{animation-delay:0.55s} .hero-meta{animation-delay:0.7s}
+
+  @media(max-width:768px){
+    .hero-content,.map-inner,.programme-inner{padding:0 24px}
+    .section,.activities-section,.logistique-section,.budget-section,.organiser-section,.cta-section{padding:60px 24px}
+    .nav{padding:14px 24px} .nav-links{display:none}
+    .days-grid,.budget-cards,.organiser-inner{grid-template-columns:1fr}
+    .activities-grid,.logistique-grid,.concept-grid{grid-template-columns:1fr}
+    .day-card.bonus{grid-column:span 1}
+    footer{flex-direction:column;gap:8px;text-align:center;padding:20px 24px}
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-texture"></div>
+  <div class="hero-mountains">
+    <svg viewBox="0 0 1440 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 400 L0 280 L120 200 L240 240 L360 160 L480 220 L560 140 L640 180 L720 100 L800 150 L880 80 L960 130 L1040 170 L1120 110 L1200 160 L1320 200 L1440 240 L1440 400 Z" fill="rgba(26,46,26,0.5)"/>
+      <path d="M0 400 L0 320 L180 260 L300 290 L420 230 L540 270 L620 200 L700 240 L800 180 L900 220 L1000 200 L1100 240 L1200 210 L1320 260 L1440 290 L1440 400 Z" fill="rgba(20,36,20,0.7)"/>
+      <path d="M0 400 L0 360 L200 320 L350 340 L500 300 L620 330 L720 290 L840 320 L960 280 L1080 310 L1200 290 L1320 320 L1440 340 L1440 400 Z" fill="rgba(13,26,13,0.9)"/>
+    </svg>
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Bivouac entre potes · Août 2026</div>
+    <h1 class="hero-title">Le<br><em>Vercors</em></h1>
+    <p class="hero-subtitle">7 jours dans le massif le plus sauvage à 1h45 de Lyon</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="mlabel">Durée</span>
+        <span class="mval">7 jours / 6 nuits</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="mlabel">Groupe</span>
+        <span class="mval">4 à 8 personnes</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="mlabel">Budget</span>
+        <span class="mval">~360–420€ / pers</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="mlabel">Fenêtre de dates</span>
+        <span class="mval">8 – 23 août 2026</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Découvrir</span>
+    <svg width="12" height="20" viewBox="0 0 12 20" fill="none"><path d="M6 0v16M1 11l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+</section>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-brand">Vercors 2026</div>
+  <ul class="nav-links">
+    <li><a href="#concept">Le concept</a></li>
+    <li><a href="#carte">La carte</a></li>
+    <li><a href="#programme">Programme</a></li>
+    <li><a href="#activites">Activités</a></li>
+    <li><a href="#budget">Budget</a></li>
+    <li><a href="#logistique">Logistique</a></li>
+    <li><a href="#orga">Organisation</a></li>
+  </ul>
+</nav>
+
+<!-- CONCEPT -->
+<section id="concept" class="section">
+  <div class="section-label">Le projet</div>
+  <h2 class="section-title">Un bivouac,<br><em>pas un camping.</em></h2>
+  <p class="section-body">
+    Pas de bungalow, pas de piscine chauffée. On plante les tentes quand le soleil descend, on les replie avant 9h, et on part léger à la journée. Le Vercors est l'un des seuls massifs en France où le bivouac est toléré de 17h à 9h — et c'est à 1h45 de Lyon.
+  </p>
+  <div class="concept-grid">
+    <div class="concept-card">
+      <div class="concept-number">01</div>
+      <h3>Base voiture</h3>
+      <p>Les tentes restent dans les voitures. On pose le camp le soir, on part léger à la journée. Zéro portage, 100% liberté.</p>
+    </div>
+    <div class="concept-card">
+      <div class="concept-number">02</div>
+      <h3>Bivouac réglementaire</h3>
+      <p>Toléré de 17h à 9h dans le Parc Naturel du Vercors. Réchaud gaz autorisé, feux interdits. Altitude 1100m — des nuits fraîches même en août.</p>
+    </div>
+    <div class="concept-card">
+      <div class="concept-number">03</div>
+      <h3>Deux blocs géographiques</h3>
+      <p><strong>Bloc Sud</strong> (J1–J3) autour de Vassieux-en-Vercors. <strong>Bloc Nord</strong> (J3–J7) depuis Corrençon-en-Vercors.</p>
+    </div>
+    <div class="concept-card">
+      <div class="concept-number">04</div>
+      <h3>Niveau débutant</h3>
+      <p>Pas besoin d'être sportif. Randos douces, activités encadrées, journées avec du repos intégré. Adapté à tout le monde.</p>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- PROGRAMME -->
+<section id="programme" class="programme-section">
+  <div class="programme-inner">
+    <div class="section-label" style="color:var(--sage)">Planning</div>
+    <h2 class="programme-title">7 jours,<br>programme finalisé.</h2>
+    <p class="programme-subtitle">Les dates restent à fixer ensemble dans la fenêtre 8 – 23 août 2026.</p>
+    <div class="flex-notice">
+      <strong>Ce programme est une ligne directrice, pas un planning militaire.</strong> En fonction des envies, de la météo et de l'énergie du groupe, tout est ajustable. L'idée c'est de partir avec un cadre solide — et de le faire plier si besoin.
+    </div>
+    <div class="days-grid">
+      <div class="day-card">
+        <div class="day-number">Jour 1</div>
+        <div class="day-title">Arrivée à Vassieux</div>
+        <ul class="day-activities">
+          <li>Trajet Lyon → Vassieux (~1h45)</li>
+          <li>Installation bivouac plateau (1100m)</li>
+          <li>Balade découverte du plateau au coucher du soleil (~4km)</li>
+          <li>Apéro + premier repas ensemble au réchaud</li>
+          <li>Voie Lactée — réserve ciel étoilé depuis 2023</li>
+        </ul>
+        <span class="day-tag tag-chill">Arrivée douce</span>
+      </div>
+      <div class="day-card">
+        <div class="day-number">Jour 2</div>
+        <div class="day-title">Vautours & luge sur rail</div>
+        <ul class="day-activities">
+          <li>Matin tôt (8h) → Cirque d'Archiane : sentier des vautours, 4km (~40 min de route)</li>
+          <li>Trajet 30 min → Col de Rousset</li>
+          <li>Après-midi : luge sur rail descente (6,70€/tour)</li>
+          <li>Retour bivouac Vassieux (~15 min)</li>
+          <li>Soirée : jeux de société</li>
+        </ul>
+        <span class="day-tag tag-chill">Journée équilibrée</span>
+      </div>
+      <div class="day-card">
+        <div class="day-number">Jour 3</div>
+        <div class="day-title">Mémorial + ferme + transfert Nord</div>
+        <ul class="day-activities">
+          <li>Matin : Mémorial de la Résistance (8€, ~2h)</li>
+          <li>Après-midi : Ferme de Julie — visite ou bénévolat (~10€, ~10 min)</li>
+          <li>Route 1h → Corrençon, installation bivouac Bloc 2</li>
+          <li>Soirée : Vercors en Lumières — forêt illuminée (17,50€, ~10 min)</li>
+        </ul>
+        <span class="day-tag tag-travel">Jour de transfert</span>
+      </div>
+      <div class="day-card">
+        <div class="day-number">Jour 4</div>
+        <div class="day-title">Spéléo + balade à cheval</div>
+        <ul class="day-activities">
+          <li>Matin : Grotte des Eymards — rappel 30m, spéléo verticale (59€, 4h30, ~15 min)</li>
+          <li>Après-midi : Balade à cheval sur les sentiers GTV (50€, 3h)</li>
+          <li>Soirée repos — journée la plus physique du séjour</li>
+        </ul>
+        <span class="day-tag tag-intense">Journée intense</span>
+      </div>
+      <div class="day-card">
+        <div class="day-number">Jour 5</div>
+        <div class="day-title">Escape Game + repos</div>
+        <ul class="day-activities">
+          <li>Matin : Escape Game forêt Pied Vert (30€, ~2h, ~10 min)</li>
+          <li>Après-midi : repos total au bivouac</li>
+          <li>Soirée : Loups-Garous / Murder Party à la frontale</li>
+        </ul>
+        <span class="day-tag tag-chill">Journée légère</span>
+      </div>
+      <div class="day-card">
+        <div class="day-number">Jour 6</div>
+        <div class="day-title">Canyoning + baignade gorges</div>
+        <ul class="day-activities">
+          <li>Matin : Canyoning Furon Haut — sauts 9m, toboggan, tyrolienne (44€, ~25 min)</li>
+          <li>Après-midi : baignade et repos dans les gorges du Furon</li>
+          <li>Dernière nuit bivouac Corrençon</li>
+        </ul>
+        <span class="day-tag tag-intense">Journée aquatique</span>
+      </div>
+      <div class="day-card bonus">
+        <div class="day-number">Jour 7 — Départ</div>
+        <div class="day-title">Passerelles himalayennes → Lyon</div>
+        <ul class="day-activities" style="columns:2;gap:20px">
+          <li>Trajet 55 min → Lac Monteynard</li>
+          <li>Passerelles himalayennes — 13km / 4h30 / eaux turquoise (gratuit)</li>
+          <li>Pique-nique au bord du lac</li>
+          <li>Retour Lyon (~1h10 via Grenoble)</li>
+        </ul>
+        <span class="day-tag tag-chill">Fin en beauté</span>
+      </div>
+    </div>
+    <div style="margin-top:16px;padding:20px 24px;background:rgba(122,158,107,0.1);border:1px solid rgba(122,158,107,0.2);border-radius:2px;">
+      <p style="font-size:13px;color:var(--sage);line-height:1.7;">
+        🎵 <strong style="color:var(--cream)">Bonus si dates 19–23 août :</strong> le Gros Bal du Vercors à La Chapelle-en-Vercors — festival folk trad, scène extérieure gratuite, à 30 min du bivouac.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIVITÉS -->
+<section id="activites" class="activities-section">
+  <div class="section-label">Les expériences</div>
+  <h2 class="section-title">Ce qu'on va <em>vraiment</em> faire.</h2>
+  <div class="activities-grid">
+    <div class="activity-card">
+      <div class="activity-header">
+        <span class="activity-icon">🦅</span>
+        <div class="activity-name">Cirque d'Archiane</div>
+        <div class="activity-day">Jour 2 — Matin</div>
+      </div>
+      <div class="activity-body">
+        <p class="activity-desc">L'un des dix plus beaux cirques de France. Des falaises de 400m, une soixantaine de couples de vautours fauves qui nichent dans la roche. Sentier balisé de 4km avec lunette d'observation.</p>
+        <div class="activity-footer">
+          <div class="activity-price">Gratuit</div>
+          <span class="activity-badge badge-free">Inclus</span>
+        </div>
+      </div>
+    </div>
+    <div class="activity-card">
+      <div class="activity-header">
+        <span class="activity-icon">🏛️</span>
+        <div class="activity-name">Mémorial de la Résistance</div>
+        <div class="activity-day">Jour 3 — Matin</div>
+      </div>
+      <div class="activity-body">
+        <p class="activity-desc">Parcours audiovisuel immersif avec serious game : on incarne un citoyen sous l'Occupation. Effets visuels sur maquette géante du massif. Incontournable.</p>
+        <div class="activity-footer">
+          <div class="activity-price">8€</div>
+          <span class="activity-badge badge-included">Inclus</span>
+        </div>
+      </div>
+    </div>
+    <div class="activity-card">
+      <div class="activity-header">
+        <span class="activity-icon">🌟</span>
+        <div class="activity-name">Vercors en Lumières</div>
+        <div class="activity-day">Jour 3 — Soirée</div>
+      </div>
+      <div class="activity-body">
+        <p class="activity-desc">La forêt de Bois Barbu s'illumine à la nuit tombée. Parcours conté et lumineux — sons, lumières, récits dans les sapins. À partir de 21h. Réservation en ligne obligatoire.</p>
+        <div class="activity-footer">
+          <div class="activity-price">17,50€</div>
+          <span class="activity-badge badge-included">Inclus</span>
+        </div>
+      </div>
+    </div>
+    <div class="activity-card">
+      <div class="activity-header">
+        <span class="activity-icon">🕳️</span>
+        <div class="activity-name">Spéléo — Grotte des Eymards</div>
+        <div class="activity-day">Jour 4 — Matin</div>
+      </div>
+      <div class="activity-body">
+        <p class="activity-desc">Initiation spéléo verticale avec rappels de 6m et 30m, salle concrétionnée, remontée sur corde. 4h30, matériel fourni, encadré. Sensations garanties, accessible débutants dès 12 ans.</p>
+        <div class="activity-footer">
+          <div class="activity-price">59€</div>
+          <span class="activity-badge badge-included">Inclus</span>
+        </div>
+      </div>
+    </div>
+    <div class="activity-card">
+      <div class="activity-header">
+        <span class="activity-icon">🐴</span>
+        <div class="activity-name">Balade à cheval — GTV</div>
+        <div class="activity-day">Jour 4 — Après-midi</div>
+      </div>
+      <div class="activity-body">
+        <p class="activity-desc">Demi-journée à cheval sur les sentiers de la Grande Traversée du Vercors depuis Corrençon. Forêts et prairies de la Réserve Naturelle. Cheval du Vercors, rustique et facile pour débutants.</p>
+        <div class="activity-footer">
+          <div class="activity-price">50€</div>
+          <span class="activity-badge badge-flexible">Flexible</span>
+        </div>
+      </div>
+    </div>
+    <div class="activity-card">
+      <div class="activity-header">
+        <span class="activity-icon">🌲</span>
+        <div class="activity-name">Escape Game forêt</div>
+        <div class="activity-day">Jour 5 — Matin</div>
+      </div>
+      <div class="activity-body">
+        <p class="activity-desc">Énigmes en pleine forêt avec panoramas sur le massif. Pied Vert, Villard-de-Lans. Environ 2h, tous niveaux. À réserver en avance — places limitées.</p>
+        <div class="activity-footer">
+          <div class="activity-price">30€</div>
+          <span class="activity-badge badge-included">Inclus</span>
+        </div>
+      </div>
+    </div>
+    <div class="activity-card">
+      <div class="activity-header">
+        <span class="activity-icon">🌊</span>
+        <div class="activity-name">Canyoning — Furon Haut</div>
+        <div class="activity-day">Jour 6 — Matin</div>
+      </div>
+      <div class="activity-body">
+        <p class="activity-desc">Le grand classique du Vercors. Sauts jusqu'à 9m, toboggans naturels, tyrolienne, rappels dans les gorges. Matériel fourni, guide. Vertical Aventure. Environ 3h d'activité.</p>
+        <div class="activity-footer">
+          <div class="activity-price">44€</div>
+          <span class="activity-badge badge-included">Inclus</span>
+        </div>
+      </div>
+    </div>
+    <div class="activity-card">
+      <div class="activity-header">
+        <span class="activity-icon">🌉</span>
+        <div class="activity-name">Passerelles himalayennes</div>
+        <div class="activity-day">Jour 7 — Journée</div>
+      </div>
+      <div class="activity-body">
+        <p class="activity-desc">13km autour du Lac Monteynard aux eaux turquoise. Deux passerelles suspendues au-dessus des gorges. Unique en Europe. Parking payant, bateau optionnel (10€).</p>
+        <div class="activity-footer">
+          <div class="activity-price">Gratuit</div>
+          <span class="activity-badge badge-free">Inclus</span>
+        </div>
+      </div>
+    </div>
+    <div class="activity-card" style="border-color:rgba(200,90,42,0.2)">
+      <div class="activity-header" style="background:rgba(250,238,218,0.3)">
+        <span class="activity-icon">🪂</span>
+        <div class="activity-name">Parapente biplace</div>
+        <div class="activity-day">Sur demande</div>
+      </div>
+      <div class="activity-body">
+        <p class="activity-desc">Décollage depuis les crêtes du Vercors, vue imprenable sur le massif et la plaine. Activité premium encadrée — à rajouter pour ceux qui veulent. Non inclus dans le budget de base.</p>
+        <div class="activity-footer">
+          <div class="activity-price">~95€</div>
+          <span class="activity-badge badge-optional">Optionnel</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BUDGET -->
+<section id="budget" class="budget-section">
+  <div class="budget-inner">
+    <div class="section-label">Les chiffres</div>
+    <h2 class="section-title">Budget <em>transparent.</em></h2>
+    <p class="section-body">Pas de mauvaises surprises. Voilà ce que ça coûte vraiment selon votre configuration.</p>
+    <div class="budget-cards">
+      <div class="budget-card">
+        <div class="budget-card-title">4 personnes · 1 voiture</div>
+        <div class="budget-card-sub">Configuration la plus économique</div>
+        <div class="budget-line"><span class="budget-line-label">Activités (programme complet avec cheval)</span><span class="budget-line-val">220,50€</span></div>
+        <div class="budget-line"><span class="budget-line-label">Nourriture · 7 jours</span><span class="budget-line-val">~160€</span></div>
+        <div class="budget-line"><span class="budget-line-label">Carburant + péages · 548 km à 2,20€/L</span><span class="budget-line-val">~27€</span></div>
+        <div class="budget-total-line">
+          <span class="budget-total-label">Total / personne</span>
+          <span class="budget-total-val">~408€</span>
+        </div>
+        <div class="budget-note">Sans le cheval (activité flexible) : <strong>~358€/pers</strong> — pile dans la cible.</div>
+      </div>
+      <div class="budget-card">
+        <div class="budget-card-title">5–8 personnes · 2 voitures</div>
+        <div class="budget-card-sub">Configuration groupe élargi</div>
+        <div class="budget-line"><span class="budget-line-label">Activités (programme complet avec cheval)</span><span class="budget-line-val">220,50€</span></div>
+        <div class="budget-line"><span class="budget-line-label">Nourriture · 7 jours</span><span class="budget-line-val">~160€</span></div>
+        <div class="budget-line"><span class="budget-line-label">Carburant + péages · 2 voitures (÷6 pers)</span><span class="budget-line-val">~37€</span></div>
+        <div class="budget-total-line">
+          <span class="budget-total-label">Total / personne</span>
+          <span class="budget-total-val">~418€</span>
+        </div>
+        <div class="budget-note">Sans le cheval : <strong>~368€/pers</strong>. Plus on est nombreux, plus le carburant est dilué.</div>
+      </div>
+    </div>
+    <div style="margin-top:24px;padding:24px 32px;background:var(--white);border:1px solid rgba(26,46,26,0.1);border-left:4px solid var(--moss);">
+      <p style="font-size:13px;line-height:1.8;color:var(--rock);">
+        <strong style="color:var(--forest)">Activités optionnelles non incluses :</strong> Bateau La Mira Monteynard (~10€), Parapente biplace (~95€), Parking Monteynard (~2€/pers).<br>
+        <strong style="color:var(--forest)">La balade à cheval (50€)</strong> est identifiée comme <em>flexible</em> — belle expérience mais retirable si le budget est serré, sans impacter le reste du programme.<br>
+        <strong style="color:var(--forest)">Gîte backup mauvaise météo</strong> : prévoir ~25–35€/nuit/pers en option.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- LOGISTIQUE -->
+<section id="logistique" class="logistique-section">
+  <div class="section-label">Infos pratiques</div>
+  <h2 class="section-title">La <em>logistique</em>,<br>c'est géré.</h2>
+  <div class="logistique-grid">
+    <div class="logi-card">
+      <span class="logi-icon">⛺</span>
+      <div class="logi-title">Tentes</div>
+      <p class="logi-text">Montage instantané, démontage le matin. Pas de portage à dos, tout reste dans les voitures. On plante le camp à 17h, on lève à 9h max.</p>
+    </div>
+    <div class="logi-card">
+      <span class="logi-icon">🚿</span>
+      <div class="logi-title">Les douches</div>
+      <p class="logi-text">Camping municipal de Villard-de-Lans ou Corrençon (~3–4€ la douche). Possible aussi de négocier une douche dans un gîte. Et après le canyon le J6, les gorges du Furon font office de bonne douche froide.</p>
+    </div>
+    <div class="logi-card">
+      <span class="logi-icon">🔥</span>
+      <div class="logi-title">Réchaud & feux</div>
+      <p class="logi-text">Réchaud gaz autorisé dans tout le Parc. Feux interdits. On cuisine au réchaud pour les petits déj' et certains dîners. Quelques restos locaux prévus.</p>
+    </div>
+    <div class="logi-card">
+      <span class="logi-icon">💧</span>
+      <div class="logi-title">Eau & ravitaillement</div>
+      <p class="logi-text">Eau transportée en voiture — sources rares sur le plateau. Ravitaillement à La Chapelle-en-Vercors et Villard-de-Lans.</p>
+    </div>
+    <div class="logi-card">
+      <span class="logi-icon">🚗</span>
+      <div class="logi-title">Voitures</div>
+      <p class="logi-text">2 voitures pour 5 personnes et plus, 1 suffit pour 4. Système base voiture : on se pose quelque part, on part à la journée sans les tentes, on revient le soir.</p>
+    </div>
+    <div class="logi-card">
+      <span class="logi-icon">🛖</span>
+      <div class="logi-title">Backup météo</div>
+      <p class="logi-text">1–2 nuits en gîte ou camping si mauvais temps persistant. ~25–35€/nuit/pers. La spéléo et Vercors en Lumières fonctionnent par tous les temps.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ORGANISATION -->
+<section id="orga" class="organiser-section">
+  <div class="organiser-inner">
+    <div>
+      <div class="section-label" style="color:var(--stone)">Organisation</div>
+      <h2 class="organiser-title">Le programme<br>est <em>bouclé.</em><br>Il faut juste<br>vous décider.</h2>
+      <p class="organiser-body">Le programme est finalisé, les trajets calculés, les activités vérifiées. Ce qu'il reste à faire : choisir les dates dans la fenêtre 8–23 août 2026 et confirmer votre présence.</p>
+      <ul class="organiser-list">
+        <li>Programme construit jour par jour, avec les temps de trajet réels</li>
+        <li>Tous les tarifs vérifiés et à jour pour 2025–2026</li>
+        <li>Budget détaillé selon 1 ou 2 voitures</li>
+        <li>Activités flexibles identifiées pour s'adapter au groupe</li>
+        <li>Programme ajustable selon les envies — c'est une base, pas une contrainte</li>
+      </ul>
+    </div>
+    <div>
+      <div class="reservations-card">
+        <div class="reservations-title">Qui réserve quoi ?</div>
+        <div class="reservations-sub">Répartition simple et claire</div>
+        <div class="resa-item">
+          <div class="resa-dot dot-you"></div>
+          <div>
+            <div class="resa-label">Spéléo Grotte des Eymards — Vertical Aventure</div>
+            <div class="resa-who who-you">Je m'en occupe — réservation à l'avance impérative</div>
+          </div>
+        </div>
+        <div class="resa-item">
+          <div class="resa-dot dot-you"></div>
+          <div>
+            <div class="resa-label">Canyoning Furon Haut — Vertical Aventure</div>
+            <div class="resa-who who-you">Je m'en occupe — réservation obligatoire</div>
+          </div>
+        </div>
+        <div class="resa-item">
+          <div class="resa-dot dot-you"></div>
+          <div>
+            <div class="resa-label">Escape Game Pied Vert</div>
+            <div class="resa-who who-you">Je m'en occupe</div>
+          </div>
+        </div>
+        <div class="resa-item">
+          <div class="resa-dot dot-you"></div>
+          <div>
+            <div class="resa-label">Balade à cheval — Écuries de Corrençon</div>
+            <div class="resa-who who-you">Je m'en occupe</div>
+          </div>
+        </div>
+        <div class="resa-item">
+          <div class="resa-dot dot-you"></div>
+          <div>
+            <div class="resa-label">Vercors en Lumières — billetterie en ligne</div>
+            <div class="resa-who who-you">Je m'en occupe</div>
+          </div>
+        </div>
+        <div class="resa-item">
+          <div class="resa-dot dot-them"></div>
+          <div>
+            <div class="resa-label">Parapente biplace — si intéressés</div>
+            <div class="resa-who who-them">Chacun réserve de son côté si souhaité</div>
+          </div>
+        </div>
+        <div class="resa-item">
+          <div class="resa-dot dot-them"></div>
+          <div>
+            <div class="resa-label">Bateau La Mira — Monteynard (optionnel)</div>
+            <div class="resa-who who-them">Chacun réserve de son côté si souhaité</div>
+          </div>
+        </div>
+      </div>
+      <div class="advance-notice">
+        <strong>⚠️ Avances pour grosses réservations</strong><br>
+        La spéléo (59€) et le canyoning (44€) représentent des sommes importantes à avancer pour tout le groupe. Je demanderai un acompte par personne avant de réserver ces deux activités. Pour les autres, pas de souci — ça se règle sur place.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <h2 class="cta-title">T'es<br><em>chaud ?</em></h2>
+    <p class="cta-sub">7 jours dans le Vercors. Bivouac, spéléo, canyon, forêts, vautours, étoiles.</p>
+    <div class="cta-dates">8 – 23 août 2026 · Dates à fixer ensemble</div>
+    <p class="cta-note">
+      ~360–420€ tout compris selon le groupe.<br>
+      Le programme est finalisé. Il manque juste tes dates et ta présence.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <span>Bivouac Vercors — Août 2026</span>
+  <span>Programme finalisé · Réservations assurées · 8–23 août · Dates à confirmer</span>
+</footer>
+
+</body>
+</html>
